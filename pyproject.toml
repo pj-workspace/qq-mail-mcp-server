@@ -1,0 +1,35 @@
+[project]
+name = "qq-mail-mcp"
+version = "0.1.0"
+description = "MCP (stdio): send mail via QQ/compatible SMTP using MAIL_* environment variables"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+    "mcp>=1.13",
+    "python-dotenv>=1.0.0",
+]
+
+[project.urls]
+Homepage = "https://pjlab.top"
+
+[project.scripts]
+qq-mail-mcp = "qq_mail_mcp.server:run_sync"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["qq_mail_mcp"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/LICENSE",
+    "/README.md",
+    "/README.zh-CN.md",
+    "/.env.example",
+    "/Dockerfile",
+    "/.dockerignore",
+    "/docker-compose.example.yml",
+]

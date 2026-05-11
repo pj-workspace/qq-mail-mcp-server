@@ -1,0 +1,33 @@
+# 复制为 docker-compose.yml 后按需修改（仓库中的 docker-compose.yml 默认不入库，见 .gitignore）
+# stdio MCP：宿主机用客户端连接时保留 stdin，例如：docker compose run --rm -it qq-mail-mcp
+services:
+  qq-mail-mcp:
+    build: .
+    image: qq-mail-mcp:local
+    container_name: qq-mail-mcp
+    env_file:
+      - .env
+    stdin_open: true
+    tty: true
+    command: ["python", "-m", "qq_mail_mcp"]
+    restart: unless-stopped
+
+  # 一次性试发：docker compose --profile send run --rm send-once（请将收件人改为你的测试邮箱）
+  send-once:
+    profiles:
+      - send
+    build: .
+    image: qq-mail-mcp:local
+    env_file:
+      - .env
+    restart: "no"
+    command:
+      - python
+      - -m
+      - qq_mail_mcp.oneshot
+      - --to
+      - "recipient@example.com"
+      - --subject
+      - "[qq-mail-mcp] Docker Compose test"
+      - --body
+      - "Test message sent from qq-mail-mcp (Docker Compose example)."

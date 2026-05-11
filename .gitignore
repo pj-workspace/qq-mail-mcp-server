@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+# 本地 Compose 配置（含个人收件人等）；公开仓库请使用 docker-compose.example.yml
+docker-compose.yml
+__pycache__/
+*.pyc
+.DS_Store
+.idea/
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
